@@ -1,10 +1,19 @@
 package ch.yiming.project.model
 
-class Enemy(var x: Double, val y: Double, val speed: Double) {
+import scalafx.scene.image.{Image, ImageView}
 
-  def move(): Unit = {
-    x -= speed
+class Enemy(imagePath: String, startX: Double, startY: Double, val speed: Double) {
+  val image: Image = new Image(getClass.getResourceAsStream(imagePath))
+  val imageView: ImageView = new ImageView(image) {
+    fitWidth = 60
+    fitHeight = 60
+    x = startX
+    y = startY
   }
 
-  def isOutOfView: Boolean = x < -50
+  def move(): Unit = {
+    imageView.x = imageView.x() - speed
+  }
+
+  def isOutOfView: Boolean = imageView.x() < -50
 }
