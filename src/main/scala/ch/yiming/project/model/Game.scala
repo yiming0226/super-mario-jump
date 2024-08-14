@@ -8,6 +8,7 @@ import scalafx.application.Platform
 import scalafx.scene.Scene
 import scalafx.scene.control.Alert.AlertType
 import scalafx.scene.control.{Alert, ButtonType}
+import scalafx.scene.image.{Image, ImageView}
 import scalafx.scene.input.{KeyCode, KeyEvent}
 import scalafx.scene.text.Text
 
@@ -23,8 +24,13 @@ object Game {
   var score = 0
 
   def createGameScene(selectedCharacter: String): Scene = new Scene(WindowWidth, WindowHeight) {
+    val backgroundImage = new Image(getClass.getResourceAsStream("/images/inGameBackground.png"))
+    val background = new ImageView(backgroundImage) {
+      fitWidth = WindowWidth
+      fitHeight = WindowHeight
+    }
 
-    val character = new Character(selectedCharacter, 50, GroundY - 120)
+    val character = new Character(s"/images/$selectedCharacter.png", 50, GroundY - 120)
 
     val scoreText = new Text {
       x = 10
@@ -32,7 +38,7 @@ object Game {
       text = s"Score: $score"
     }
 
-    content = Seq(scoreText)
+    content = Seq(background, character.imageView, scoreText)
 
     onKeyPressed = (event: KeyEvent) => event.code match {
       case KeyCode.Space => character.jump()
@@ -40,18 +46,26 @@ object Game {
     }
 
     def spawnEnemy(): Unit = {
-      val enemy = new Enemy(WindowWidth, GroundY - 60, enemySpeed)
+      val enemy = new Enemy("/images/goomba.png", WindowWidth, GroundY - 60, enemySpeed)
       enemies = enemies :+ enemy
+      content += enemy.imageView
     }
 
     def moveEnemies(): Unit = {
       enemies.foreach(_.move())
       enemies = enemies.filterNot(_.isOutOfView)
+      enemies.foreach { enemy =>
+        if (enemy.isOutOfView) {
+          content -= enemy.imageView
+        }
+      }
     }
 
     def checkCollisions(): Unit = {
       enemies.foreach { enemy =>
-        if (character.intersects(enemy)) {
+        val characterBounds = character.imageView.boundsInParent()
+        val enemyBounds = enemy.imageView.boundsInParent()
+        if (characterBounds.intersects(enemyBounds)) {
           gameOver()
         }
       }
