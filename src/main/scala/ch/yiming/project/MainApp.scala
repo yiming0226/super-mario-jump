@@ -7,6 +7,7 @@ import scalafx.scene.Scene
 import scalafx.Includes._
 import scalafxml.core.{FXMLLoader, NoDependencyResolver}
 import javafx.{scene => jfxs}
+import scalafx.scene.image.Image
 
 object MainApp extends JFXApp {
 
@@ -19,6 +20,7 @@ object MainApp extends JFXApp {
 
   stage = new PrimaryStage {
     title = "Super Mario Jump"
+    icons += new Image(getClass.getResourceAsStream("/images/gameIcon.png"))
     scene = new Scene {
       root = roots
     }
@@ -37,6 +39,14 @@ object MainApp extends JFXApp {
   def startGame(): Unit = {
     Game.startGame(selectedCharacter)
     stage.scene = Game.createGameScene(selectedCharacter)
+  }
+
+  def selectCharacter(): Unit = {
+    val resource = getClass.getResource("view/ChooseCharacter.fxml")
+    val loader = new FXMLLoader(resource, NoDependencyResolver)
+    loader.load()
+    val root = loader.getRoot[jfxs.layout.AnchorPane]
+    stage.scene = new Scene(root)
   }
 
   showMainMenu()
