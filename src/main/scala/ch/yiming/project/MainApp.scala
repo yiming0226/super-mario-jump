@@ -14,17 +14,10 @@ object MainApp extends JFXApp {
 
   var selectedCharacter: String = "mario" // Default character
 
-  val rootResource = getClass.getResource("view/RootLayout.fxml")
-  val loader = new FXMLLoader(rootResource, NoDependencyResolver)
-  loader.load()
-  val roots = loader.getRoot[jfxs.layout.BorderPane]
-
+  // Initializing the stage directly with the Main Menu
   stage = new PrimaryStage {
     title = "Super Mario Jump"
     icons += new Image(getClass.getResourceAsStream("/images/gameIcon.png"))
-    scene = new Scene {
-      root = roots
-    }
   }
 
   def showMainMenu(): Unit = {
@@ -32,8 +25,7 @@ object MainApp extends JFXApp {
     val loader = new FXMLLoader(resource, NoDependencyResolver)
     loader.load()
     val root = loader.getRoot[jfxs.layout.AnchorPane]
-    val scene = new Scene(root)
-    stage.setScene(scene)
+    stage.scene = new Scene(root)
     stage.show()
   }
 
@@ -51,5 +43,5 @@ object MainApp extends JFXApp {
   }
 
   showMainMenu()
-    Sound.playBackgroundMusic()
+  Sound.playBackgroundMusic()
 }
