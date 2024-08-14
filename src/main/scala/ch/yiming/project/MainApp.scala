@@ -1,6 +1,7 @@
 package ch.yiming.project
 
-import ch.yiming.project.model.{Game}
+import ch.yiming.project.model.Game
+import ch.yiming.project.util.Sound
 import scalafx.application.JFXApp
 import scalafx.application.JFXApp.PrimaryStage
 import scalafx.scene.Scene
@@ -50,4 +51,5 @@ object MainApp extends JFXApp {
   }
 
   showMainMenu()
+    Sound.playBackgroundMusic()
 }
