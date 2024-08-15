@@ -1,15 +1,9 @@
 package ch.yiming.project.model
 
-import scalafx.scene.image.{Image, ImageView}
+class Character(val imagePath: String, val startX: Double, val startY: Double) extends GameEntity {
 
-class Character(imagePath: String, val startX: Double, val startY: Double) {
-  val image: Image = new Image(getClass.getResourceAsStream(imagePath))
-  val imageView: ImageView = new ImageView(image) {
-    fitWidth = 105
-    fitHeight = 120
-    x = startX
-    y = startY
-  }
+  imageView.fitWidth = 105
+  imageView.fitHeight = 120
 
   var isJumping = false
   var jumpVelocity = 0.0
@@ -22,7 +16,7 @@ class Character(imagePath: String, val startX: Double, val startY: Double) {
     }
   }
 
-  def update(): Unit = {
+  override def move(): Unit = {
     if (isJumping) {
       imageView.y = imageView.y() + jumpVelocity
       jumpVelocity += 0.5
