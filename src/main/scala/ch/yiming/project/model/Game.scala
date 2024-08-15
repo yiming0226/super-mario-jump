@@ -20,7 +20,7 @@ object Game {
   val enemyInterval = 40000000000L  // 4 seconds
   var enemySpeed = 7.0
   var gameLoop: AnimationTimer = _
-  var enemies = Seq.empty[Enemy]
+  var gameEntities = Seq.empty[GameEntity]
   var score = 0
 
   def createGameScene(selectedCharacter: String): Scene = new Scene(WindowWidth, WindowHeight) {
@@ -31,6 +31,7 @@ object Game {
     }
 
     val character = new Character(s"/images/$selectedCharacter.png", 50, GroundY - 120)
+    gameEntities = Seq(character)
 
     val scoreText = new Text {
       x = 10
@@ -47,27 +48,31 @@ object Game {
 
     def spawnEnemy(): Unit = {
       val enemy = new Enemy("/images/goomba.png", WindowWidth, GroundY - 60, enemySpeed)
-      enemies = enemies :+ enemy
+      gameEntities = gameEntities :+ enemy
       content += enemy.imageView
     }
 
-    def moveEnemies(): Unit = {
-      enemies.foreach(_.move())
-      enemies = enemies.filterNot(_.isOutOfView)
-      enemies.foreach { enemy =>
-        if (enemy.isOutOfView) {
-          content -= enemy.imageView
-        }
+    def moveEntities(): Unit = {
+      gameEntities.foreach(_.move())
+      gameEntities = gameEntities.filter {
+        case enemy: Enemy => !enemy.isOutOfView
+        case _ => true
+      }
+      gameEntities.foreach {
+        case enemy: Enemy if enemy.isOutOfView => content -= enemy.imageView
+        case _ =>
       }
     }
 
     def checkCollisions(): Unit = {
-      enemies.foreach { enemy =>
-        val characterBounds = character.imageView.boundsInParent()
-        val enemyBounds = enemy.imageView.boundsInParent()
-        if (characterBounds.intersects(enemyBounds)) {
-          gameOver()
-        }
+      gameEntities.foreach {
+        case enemy: Enemy =>
+          val characterBounds = character.imageView.boundsInParent()
+          val enemyBounds = enemy.imageView.boundsInParent()
+          if (characterBounds.intersects(enemyBounds)) {
+            gameOver()
+          }
+        case _ =>
       }
     }
 
@@ -100,8 +105,7 @@ object Game {
       val elapsedTime = now - lastEnemyTime
       timeSinceLastEnemy += elapsedTime
 
-      character.update()
-      moveEnemies()
+      moveEntities()
 
       if (timeSinceLastEnemy > enemyInterval) {
         spawnEnemy()
@@ -118,6 +122,6 @@ object Game {
 
   def startGame(selectedCharacter: String): Unit = {
     score = 0
-    enemies = Seq.empty[Enemy]
+    gameEntities = Seq.empty[GameEntity]
   }
 }
