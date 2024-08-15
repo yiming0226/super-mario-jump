@@ -1,17 +1,11 @@
 package ch.yiming.project.model
 
-import scalafx.scene.image.{Image, ImageView}
+class Enemy(val imagePath: String, val startX: Double, val startY: Double, val speed: Double) extends GameEntity {
 
-class Enemy(imagePath: String, startX: Double, startY: Double, val speed: Double) {
-  val image: Image = new Image(getClass.getResourceAsStream(imagePath))
-  val imageView: ImageView = new ImageView(image) {
-    fitWidth = 60
-    fitHeight = 60
-    x = startX
-    y = startY
-  }
+  imageView.fitWidth = 60
+  imageView.fitHeight = 60
 
-  def move(): Unit = {
+  override def move(): Unit = {
     imageView.x = imageView.x() - speed
   }
 
