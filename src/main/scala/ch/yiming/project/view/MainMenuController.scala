@@ -20,8 +20,8 @@ class MainMenuController {
   def showHowToPlay(): Unit = {
     val alert = new Alert(AlertType.Information) {
       title = "How to Play"
-      headerText = "Instructions"
-      contentText = "1. Use the Space key to jump.\n2. Avoid enemy and try to achieve the highest score possible!"
+      headerText = "How to Play"
+      contentText = "1. Use the Space key to jump.\n\n2. Avoid enemy and try to achieve the highest score possible!"
     }
     alert.showAndWait()
   }
