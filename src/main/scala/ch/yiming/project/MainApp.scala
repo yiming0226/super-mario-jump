@@ -14,7 +14,6 @@ object MainApp extends JFXApp {
 
   var selectedCharacter: String = "mario" // Default character
 
-  // Initializing the stage directly with the Main Menu
   stage = new PrimaryStage {
     title = "Super Mario Jump"
     icons += new Image(getClass.getResourceAsStream("/images/gameIcon.png"))
